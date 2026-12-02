@@ -117,7 +117,7 @@ author:
   wikipedia        :
   dupr             : "https://dashboard.dupr.com/dashboard/player/MYLO5O"
   dupr_rating      : "5.137"
-  pb_tracker       : "https://pb.thealangan.com"  # pickleball tracker, linked in the footer
+  pb_tracker       : "https://pb.thealangan.com"  # pickleball courts site, linked in the footer as "PB Courts"
   dupr_logo        : "dupr_logo.png"  # DUPR wordmark shown in place of the paddle icon + "DUPR" text; leave blank to use the paddle icon
 
 
