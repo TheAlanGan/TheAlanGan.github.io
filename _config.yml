@@ -171,6 +171,7 @@ kramdown:
   hard_wrap: false
   auto_ids: true
   footnote_nr: 1
+  footnote_backlink: "&#8617;&#xfe0e;" # text-style arrow; without U+FE0E iOS shows it as an emoji
   entity_output: as_char
   toc_levels: 1..6
   smart_quotes: lsquo,rsquo,ldquo,rdquo
