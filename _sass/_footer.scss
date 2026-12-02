@@ -90,3 +90,15 @@
     }
   }
 }
+
+/* image-based icon in the footer follow bar (pickleball paddle): the PNG is used as a mask so the
+   icon takes the link's text color (and hover color), sized like the Font Awesome icons */
+.page__footer-follow .footer__icon-mask {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+          mask: var(--icon) center / contain no-repeat;
+}
