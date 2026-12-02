@@ -115,7 +115,9 @@ author:
   xing             :
   youtube          :
   wikipedia        :
-  dupr             : #"https://dashboard.dupr.com/dashboard/player/MYLO5O"
+  dupr             : "https://dashboard.dupr.com/dashboard/player/MYLO5O"
+  dupr_rating      : "5.137"
+  dupr_logo        : "dupr_logo.png"  # DUPR wordmark shown in place of the paddle icon + "DUPR" text; leave blank to use the paddle icon
 
 
 # Reading Files

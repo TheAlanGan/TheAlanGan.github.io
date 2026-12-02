@@ -119,19 +119,7 @@
         <li><a href="https://en.wikipedia.org/wiki/User:{{ author.wikipedia }}"><i class="fab fa-fw fa-wikipedia-w" aria-hidden="true"></i> Wikipedia</a></li>
 {% endif %}
       {% if author.dupr %}
-        <li>
-          <a href="{{ author.dupr }}" rel="nofollow noopener noreferrer">
-            <img
-              src="{{ author.dupr_icon | default: 'https://raw.githubusercontent.com/TheAlanGan/TheAlanGan.github.io/refs/heads/master/images/pb_icon.png' }}"
-              alt="DUPR"
-              width="18"
-              height="18"
-              class="custom-social-icon"
-              loading="lazy"
-            />
-            <span class="label">DUPR</span>
-          </a>
-        </li>
+        <li><a href="{{ author.dupr }}" rel="noopener noreferrer">{% if author.dupr_logo %}<img src="{{ author.dupr_logo | prepend: '/images/' | prepend: base_path }}" class="author__logo-img" alt="DUPR">{% if author.dupr_rating %} {{ author.dupr_rating }}{% endif %}{% else %}<img src="{{ author.dupr_icon | default: 'pb_icon.png' | prepend: '/images/' | prepend: base_path }}" class="author__icon-img" alt="" aria-hidden="true"> DUPR{% if author.dupr_rating %}: {{ author.dupr_rating }}{% endif %}{% endif %}</a></li>
       {% endif %}
     </ul>
   </div>
