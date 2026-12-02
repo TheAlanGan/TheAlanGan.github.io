@@ -235,3 +235,12 @@
     }
   }
 }
+
+/* image-based icon (e.g. DUPR pickleball paddle) sized to match Font Awesome fa-fw icons */
+.author__urls .author__icon-img {
+  display: inline-block;
+  width: 1.28571429em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: -0.125em;
+}
