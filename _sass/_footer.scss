@@ -91,14 +91,11 @@
   }
 }
 
-/* image-based icon in the footer follow bar (pickleball paddle): the PNG is used as a mask so the
-   icon takes the link's text color (and hover color), sized like the Font Awesome icons */
-.page__footer-follow .footer__icon-mask {
+/* image-based icon in the footer follow bar (pickleball paddle). pb_icon_footer.png is pre-tinted
+   to the footer link grey (rgb 155,161,166); a plain <img> works in every browser. */
+.page__footer-follow .footer__icon-img {
   display: inline-block;
   width: 1em;
   height: 1em;
   vertical-align: -0.125em;
-  background-color: currentColor;
-  -webkit-mask: var(--icon) center / contain no-repeat;
-          mask: var(--icon) center / contain no-repeat;
 }
