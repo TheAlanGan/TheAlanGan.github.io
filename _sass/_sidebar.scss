@@ -244,3 +244,11 @@
   object-fit: contain;
   vertical-align: -0.125em;
 }
+
+/* wide wordmark logo (e.g. DUPR) used in place of an icon + label */
+.author__urls .author__logo-img {
+  display: inline-block;
+  width: auto;
+  height: 0.8em;
+  vertical-align: -0.05em;
+}
