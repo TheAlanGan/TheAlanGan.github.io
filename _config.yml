@@ -126,6 +126,7 @@ include:
   - _pages
   - files
 exclude:
+  - images/originals  # full-resolution source images kept in the repo, not published on the site
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
