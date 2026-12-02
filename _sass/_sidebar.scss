@@ -72,17 +72,15 @@
 .author__avatar {
   display: table-cell;
   vertical-align: top;
-  width: 110px;
+  width: 50vw;      // half the window width on phones...
+  max-width: 275px; // ...capped on tablets
   // set width only, for non-square avatars
   // height: 36px;
-
-  @include breakpoint($medium) {
-    width: 150px;
-  }
 
   @include breakpoint($large) {
     display: block;
     width: auto;
+    max-width: none;
     height: auto;
   }
 
@@ -295,6 +293,18 @@
     &:before,
     &:after {
       left: 22px;
+    }
+
+    // very narrow phones: not enough room to the right, so open leftward from the button
+    @media (max-width: 359px) {
+      left: auto;
+      right: 0;
+
+      &:before,
+      &:after {
+        left: auto;
+        right: 22px;
+      }
     }
   }
 }
