@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Alan Gan"
 title_separator          : "-"
 name                     : &name "Alan Gan"
-description              : &description "personal description"
+description              : &description "Alan Gan, Statistics PhD from The Ohio State University. Research in probabilistic numerics, Bayesian inverse problems, and uncertainty quantification."
 url                      : https://TheAlanGan.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "TheAlanGan.github.io"
@@ -62,7 +62,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "profile_halongbay.jpeg" # Open Graph/Twitter default site image
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -126,6 +126,7 @@ include:
   - _pages
   - files
 exclude:
+  - images/originals  # full-resolution source images kept in the repo, not published on the site
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache
