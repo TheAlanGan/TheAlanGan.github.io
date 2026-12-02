@@ -23,4 +23,4 @@ My broad research interests include probabilistic numerics, Bayesian inverse pro
 > 
 > <cite>Tommy Atkins, age 5.</cite>[^tommy]
 
-[^tommy]: Son of my advisor, [Oksana Chkrebtii](https://u.osu.edu/oksanachkrebtii).
+[^tommy]: Son of my advisor, Oksana Chkrebtii.
