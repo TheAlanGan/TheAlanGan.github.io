@@ -256,3 +256,45 @@
   height: 0.8em;
   vertical-align: -0.05em;
 }
+
+/* phones/tablets: photo on the left; name + bio, then the Follow button, stacked on the right */
+.author__profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr; // photo's extra height goes below the Follow button, not above it
+  align-items: start;
+
+  @include breakpoint($large) {
+    display: block;
+  }
+
+  .author__avatar {
+    grid-row: 1 / span 2;
+  }
+
+  .author__content,
+  .author__urls-wrapper {
+    grid-column: 2;
+  }
+
+  .author__urls-wrapper {
+    justify-self: start;
+    margin-top: 10px;
+    margin-left: 15px; // line up with the name/bio text
+
+    @include breakpoint($large) {
+      margin: 0;
+    }
+  }
+
+  // open the Follow dropdown rightward from the button instead of leftward
+  .author__urls {
+    left: 0;
+    right: auto;
+
+    &:before,
+    &:after {
+      left: 22px;
+    }
+  }
+}
