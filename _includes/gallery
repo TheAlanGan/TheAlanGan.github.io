@@ -24,6 +24,7 @@
           "{{ img.url | prepend: "/images/" | prepend: base_path }}"
         {% endif %}
         {% if img.title %}title="{{ img.title }}"{% endif %}
+        {% if img.live %}data-live="{% if img.live contains "://" %}{{ img.live }}{% else %}{{ img.live | prepend: "/images/" | prepend: base_path }}{% endif %}"{% endif %}
       >
         <img src=
           {% if img.image_path contains "://" %}
@@ -32,6 +33,7 @@
             "{{ img.image_path | prepend: "/images/" | prepend: base_path }}"
           {% endif %}
           alt="{% if img.alt %}{{ img.alt }}{% endif %}">
+        {% if img.live %}<span class="live-badge">Live</span>{% endif %}
       </a>
     {% else %}
       <img src=
