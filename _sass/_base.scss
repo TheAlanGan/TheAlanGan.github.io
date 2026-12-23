@@ -315,7 +315,7 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
 }
 
 /* Uniform gallery grid: {% include gallery class="gallery--uniform" %}
-   Every thumbnail is cropped to the same 3:2 shape (the full photo still opens uncropped in the
+   Every thumbnail is cropped to a square (the full photo still opens uncropped in the
    lightbox); 2 columns on phones, 3 from $small up. */
 figure.gallery--uniform {
   display: grid;
@@ -334,7 +334,7 @@ figure.gallery--uniform {
 
   > a {
     display: block;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 1;
     overflow: hidden;
   }
 
