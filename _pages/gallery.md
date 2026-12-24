@@ -2,7 +2,6 @@
 layout: single
 title: "Us"
 permalink: /neeharika/
-published: false
 author_profile: true
 # Each entry: url = full-size photo (opened in the viewer), image_path = thumbnail shown in the grid.
 # ratio = width / height of the photo, which the rows layout needs.
