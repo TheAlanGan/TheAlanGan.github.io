@@ -22,7 +22,7 @@ jobs:
     timeout-minutes: 20
     env:
       SHOW_AT: "2026-12-24T05:23:00Z" # UTC
-      PAGE: https://thealangan.github.io/gallery/
+      PAGE: https://thealangan.github.io/neeharika/
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
@@ -42,7 +42,7 @@ jobs:
           if grep -q '^published: false' _pages/gallery.md; then
             sed -i '/^published: false/d' _pages/gallery.md
             sed -i '/^#  - title: "Photos"/,+1 s/^#//' _data/navigation.yml
-            grep -A1 '^  - title: "Photos"' _data/navigation.yml | grep -q '^    url: /gallery/'
+            grep -A1 '^  - title: "Photos"' _data/navigation.yml | grep -q '^    url: /neeharika/'
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git commit -am "Show the Photos page"
