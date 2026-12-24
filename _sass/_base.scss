@@ -363,23 +363,33 @@ figure > a {
 
 .live-badge {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 3px 7px;
+  top: 5px;
+  left: 5px;
+  padding: 2px 4px;
   border: 0;
   border-radius: 4px;
   background: rgba(#000, 0.55);
   color: #fff;
   font-family: $sans-serif;
-  font-size: 11px;
+  font-size: 8px; // small on phones, where the photos are small too
   font-weight: bold;
   letter-spacing: 0.05em;
   line-height: 1.2;
   text-transform: uppercase;
+
+  @include breakpoint($small) {
+    top: 8px;
+    left: 8px;
+    padding: 3px 7px;
+    font-size: 11px;
+  }
 }
 
-.live-badge--button {
+.live-badge.live-badge--button {
   z-index: 2;
+  top: 8px;
+  left: 8px;
+  font-size: 11px;
   padding: 7px 11px; // comfortable tap target in the lightbox
   cursor: pointer;
 }
