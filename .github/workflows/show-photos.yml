@@ -1,25 +1,33 @@
 # Shows the hidden Photos page at SHOW_AT: removes "published: false" from
 # _pages/gallery.md, turns on its menu link, and asks GitHub Pages to rebuild.
-# It runs many times that day because GitHub can start timed jobs late or skip them.
-# Runs before SHOW_AT change nothing, and once the page is live it switches itself off.
+# Start it by hand (Actions tab > Run workflow). GitHub then holds the "wait" job for as long as
+# the wait timer of the "photos" environment says (Settings > Environments, at most 30 days).
+# The timed runs are only a second chance, because GitHub often starts them late or skips them.
+# Runs before SHOW_AT change nothing, and once the page is live the workflow switches itself off.
 name: Show the Photos page
 
 on:
+  workflow_dispatch:
   schedule: # UTC
-    - cron: "3,13,23,33,43,53 * 5,6 1 *" # the day itself
-    - cron: "1-56/5 * 24 12 *" # test of the timer
-    - cron: "41 */6 * * *" # practice runs until then, to see that the timer works
-  workflow_dispatch: # started by hand before SHOW_AT, it only rebuilds the site, as a test
+    - cron: "3,13,23,33,43,53 * 5,6 1 *"
 
 permissions:
   contents: write
   pages: write
   actions: write
 
-concurrency: show-photos
-
 jobs:
+  wait:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: photos
+    steps:
+      - run: echo "The wait is over."
+
   show:
+    needs: wait
+    if: ${{ !cancelled() && (needs.wait.result == 'success' || github.event_name == 'schedule') }}
+    concurrency: show-photos
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -28,6 +36,8 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: master # the newest version, not the one from when the wait began
       - name: Show the page if it is time
         run: |
           set -euo pipefail
