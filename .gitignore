@@ -1,2 +1,4 @@
 _site/
 
+# Links gallery numbers to original file names and dates: keep private
+scripts/gallery-map.json
