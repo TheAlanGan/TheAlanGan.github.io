@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      SHOW_AT: "2026-12-24T05:40:00Z" # UTC
+      SHOW_AT: "2027-01-05T05:00:00Z" # UTC
       PAGE: https://thealangan.github.io/neeharika/
       GH_TOKEN: ${{ github.token }}
     steps:
