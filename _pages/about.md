@@ -8,7 +8,7 @@ redirect_from:
 ---
 
 
-I received my PhD in Statistics from the [Department of Statistics](https://stat.osu.edu) at The Ohio State University in 2026, where I was advised by [Oksana Chkrebtii](https://u.osu.edu/oksanachkrebtii). I earned my BS in Mathematics at the [University of Tennessee, Knoxville](http://www.math.utk.edu) in 2020.
+I received my PhD in Statistics from the [Department of Statistics](https://stat.osu.edu) at The Ohio State University in 2026, where I was advised by [Oksana Chkrebtii](https://u.osu.edu/oksanachkrebtii). I earned my BS in Mathematics at the [University of Tennessee, Knoxville](https://math.utk.edu/) in 2020.
 
 My doctoral research focused on Bayesian probabilistic numerical approaches to partial differential equations. In particular, I developed probabilistic finite element methods that use Gaussian process priors to quantify discretization error in PDE solutions, providing principled uncertainty estimates where classical solvers return only point approximations.
 
