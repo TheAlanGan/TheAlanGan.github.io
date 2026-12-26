@@ -1,0 +1,7 @@
+---
+layout: null
+---
+# Only the home page may be crawled ("$" marks the end of the address).
+User-agent: *
+Allow: /$
+Disallow: /
