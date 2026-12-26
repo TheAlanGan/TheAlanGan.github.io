@@ -1,0 +1,70 @@
+# Shows the hidden Photos page at SHOW_AT: removes "published: false" from
+# _pages/gallery.md, turns on its menu link, and asks GitHub Pages to rebuild.
+# Start it by hand (Actions tab > Run workflow). GitHub then holds the "wait" job for as long as
+# the wait timer of the "photos" environment says (Settings > Environments, at most 30 days).
+# The timed runs are only a second chance, because GitHub often starts them late or skips them.
+# Runs before SHOW_AT change nothing, and once the page is live the workflow switches itself off.
+name: Show the Photos page
+
+on:
+  workflow_dispatch:
+  schedule: # UTC
+    - cron: "3,13,23,33,43,53 * 5,6 1 *"
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+jobs:
+  wait:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: photos
+    steps:
+      - run: echo "The wait is over."
+
+  show:
+    needs: wait
+    if: ${{ !cancelled() && (needs.wait.result == 'success' || github.event_name == 'schedule') }}
+    concurrency: show-photos
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SHOW_AT: "2027-01-05T05:00:00Z" # UTC
+      PAGE: https://thealangan.github.io/neeharika/
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master # the newest version, not the one from when the wait began
+      - name: Show the page if it is time
+        run: |
+          set -euo pipefail
+          rebuild() { gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; }
+          live() { [ "$(curl -s -o /dev/null -w '%{http_code}' "$PAGE?$RANDOM")" = 200 ]; }
+
+          show_at=$(date -d "$SHOW_AT" +%s)
+          if [ "$(date +%s)" -lt "$show_at" ]; then
+            echo "Not time yet."
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then rebuild; fi
+            exit 0
+          fi
+
+          if grep -q '^published: false' _pages/gallery.md; then
+            sed -i '/^published: false/d' _pages/gallery.md
+            sed -i '/^#  - title: "Photos"/,+1 s/^#//' _data/navigation.yml
+            grep -A1 '^  - title: "Photos"' _data/navigation.yml | grep -q '^    url: /neeharika/'
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Show the Photos page"
+            git push
+          fi
+
+          if ! live; then
+            rebuild
+            for _ in $(seq 40); do sleep "${WAIT:-20}"; if live; then break; fi; done
+          fi
+          live
+          echo "The page is live."
+          gh workflow disable show-photos.yml
