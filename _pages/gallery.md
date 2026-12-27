@@ -376,4 +376,9 @@ gallery:
 
 {% include gallery class="gallery--rows" %}
 
+{% comment %} The text under the photos is in _includes/photos-text.md {% endcomment %}
+{% capture photos_text %}{% include photos-text.md %}{% endcapture %}
+{% assign photos_text = photos_text | strip %}
+{% if photos_text != "" %}<div class="gallery-text">{{ photos_text | markdownify }}</div>{% endif %}
+
 <script defer src="{{ site.baseurl }}/assets/js/live-photos.js?v={{ site.time | date: '%s' }}"></script>

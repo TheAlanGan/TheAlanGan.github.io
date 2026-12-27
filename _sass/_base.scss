@@ -411,3 +411,9 @@ figure > a {
   opacity: 1;
   pointer-events: auto;
 }
+
+/* Text under the photos: a comfortable line length */
+.gallery-text {
+  max-width: 42em;
+  margin-top: 2em;
+}
